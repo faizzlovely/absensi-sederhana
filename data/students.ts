@@ -1,7 +1,20 @@
 import type { Student } from "@/types";
 
-export const students: Student[] = [
-  { id: "s1", name: "Ahmad Fauzi" },
-  { id: "s2", name: "Aisyah Putri" },
-  { id: "s3", name: "Bagas Pratama" },
-];
+export const students: Student[] = [];
+
+export async function fetchStudents(): Promise<Student[]> {
+  try {
+    const response = await fetch('/api/students');
+    const result = await response.json();
+    
+    if (result.success && result.data) {
+      return result.data.map((s: any) => ({
+        id: String(s.id),
+        name: s.nama,
+      }));
+    }
+    return [];
+  } catch {
+    return [];
+  }
+}
